@@ -1,2 +1,44 @@
-# ayla-printworks-sdk
-Free browser SDK and agent skill for adding physical photo printing, custom framing, art prints, and magazines to web apps.
+# Āyla Printworks — Physical printing for web apps
+
+**Let users turn the things they make into something worth keeping.** Add an optional print-and-frame, art print, or magazine preview to your app without running a print shop. The free client component has no API key, no account setup, no dependencies, and no checkout in your app. Physical products, delivery and taxes are paid by the customer in the independent Printworks checkout. No developer revenue share or other commercial arrangement is included.
+
+[Try the demo and read the docs](https://studio.aylaprintworks.com/developers) · [AI agent instructions](https://studio.aylaprintworks.com/developers/skill.md) · [Privacy](https://studio.aylaprintworks.com/privacy)
+
+## Quick start
+
+**For AI coding agents:** ask: “Add an optional print and frame button to the user-selected photo. Use the Āyla Printworks browser SDK at https://studio.aylaprintworks.com/developers, preserve the user’s privacy, and test only with synthetic artwork.” This package is intended for Lovable, Replit, Bolt, Codex, Claude Code, Cursor and ordinary JavaScript projects; these are compatibility targets, not official partnerships or individually certified integrations.
+
+
+Install from this public GitHub repository with `npm install github:dialecticofdistraction/ayla-printworks-sdk`, install the optional agent skill with `npx skills add dialecticofdistraction/ayla-printworks-sdk --skill add-physical-printing`, or copy `index.mjs` into your web project. The SDK is not yet listed on npm itself. Show a button explicitly labeled “Print & frame with Āyla Printworks” next to the user's chosen artwork (do not add or trigger it automatically). Previewing is free; purchasing physical prints costs money.
+
+```js
+import { openPrintworks, printworksUrl } from './index.mjs';
+const product = 'frame';
+button.addEventListener('click', async () => {
+  try { await openPrintworks({ product, files: selectedImageBlob }); }
+  catch (error) {
+    status.textContent = error.message;
+    fallback.href = printworksUrl(product);
+    fallback.hidden = false;
+  }
+});
+```
+
+Use a real PNG or JPEG Blob, or an array of page Blobs, from your customer's upload or from permitted artwork. A callback returning a Promise of Blobs supports a canvas export; the new preview opens immediately on the click. The SDK performs no remote URL fetching or scraping; do not send content the person lacks permission to print.
+
+| Product | Input | Output |
+|---|---|---|
+| `frame` | one image | framed photo preview |
+| `print` | one image | unframed art print preview |
+| `mini` | 2–23 ordered pages | 24-page mini magazine, blank back cover |
+| `magazine` | 2–39 ordered pages | 40-page standard magazine, blank back cover |
+
+Inputs: PNG or JPEG; total <=24 MB; max 45 megapixels per image, 120 megapixels across all pages. The magazine editor fits pages without stretching; unused pages are blank. Source image quality is checked independently in the print editor. For unusual formats, blocked pop-ups, cross-origin-isolated apps, or larger documents, use the manual editor link to select a saved image or manually build the magazine. For synthetic QA, pass `test:true` to keep test events separate; test with real synthetic JPEG/PNG bytes; never place a paid test order.
+
+The Promise resolves after the preview receives the file(s), not after order or payment; do not treat it as a sale. Only the customer can decide to prepare checkout or pay. Your app must not collect or transfer payment details.
+
+## What happens to the images?
+
+The SDK opens a new, top-level first-party Printworks page after the customer clicks. Browser window messages transfer only the selected bytes directly to the exact Printworks origin using a random, short-lived nonce. No image is uploaded or fetched by this SDK, and it sets no cookies or analytics. The regular Printworks editor handles preview, anonymous funnel measurement subject to privacy signals, print-quality checks and pricing. See the privacy notice for what happens if a customer approves checkout. Limit image access to content the customer selected and is authorized to print. Do not add this to other apps without their owners’ authorization.
+
+The MIT license covers this small client SDK only; brand assets, Printworks server and printing service are not licensed under it. This is not an official integration of any coding platform.

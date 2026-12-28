@@ -1,0 +1,42 @@
+{
+  "name": "ayla-printworks",
+  "version": "0.1.0",
+  "description": "Add a free, optional physical print and frame preview to a web app; customer-paid fulfillment via Āyla Printworks.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "default": "./index.mjs"
+    }
+  },
+  "types": "index.d.ts",
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "README.md",
+    "LICENSE",
+    "skills/add-physical-printing/SKILL.md"
+  ],
+  "keywords": [
+    "print",
+    "photo-printing",
+    "framed-prints",
+    "magazine-printing",
+    "wall-art",
+    "ai-apps",
+    "print-on-demand",
+    "browser-sdk"
+  ],
+  "license": "MIT",
+  "homepage": "https://studio.aylaprintworks.com/developers",
+  "sideEffects": false,
+  "author": "Ayla Printworks",
+  "scripts": {
+    "test": "node tests/sdk.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dialecticofdistraction/ayla-printworks-sdk.git"
+  }
+}
