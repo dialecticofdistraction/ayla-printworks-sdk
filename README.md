@@ -2,7 +2,7 @@
 
 **Let users turn the things they make into something worth keeping.** Add an optional print-and-frame, art print, or magazine preview to your app without running a print shop. The free client component has no API key, no account setup, no dependencies, and no checkout in your app. Physical products, delivery and taxes are paid by the customer in the independent Printworks checkout. No developer revenue share or other commercial arrangement is included.
 
-[Try the demo and read the docs](https://studio.aylaprintworks.com/developers) · [AI agent instructions](https://studio.aylaprintworks.com/developers/skill.md) · [Privacy](https://studio.aylaprintworks.com/privacy)
+[Try the demo and read the docs](https://studio.aylaprintworks.com/developers) · [AI agent instructions](https://studio.aylaprintworks.com/developers/skill.md) · [Privacy](https://studio.aylaprintworks.com/privacy) · [Independent HTTPS QA example](https://dialecticofdistraction.github.io/ayla-printworks-sdk/examples/)
 
 ## Quick start
 
@@ -42,3 +42,7 @@ The Promise resolves after the preview receives the file(s), not after order or 
 The SDK opens a new, top-level first-party Printworks page after the customer clicks. Browser window messages transfer only the selected bytes directly to the exact Printworks origin using a random, short-lived nonce. No image is uploaded or fetched by this SDK, and it sets no cookies or analytics. The regular Printworks editor handles preview, anonymous funnel measurement subject to privacy signals, print-quality checks and pricing. See the privacy notice for what happens if a customer approves checkout. Limit image access to content the customer selected and is authorized to print. Do not add this to other apps without their owners’ authorization.
 
 The MIT license covers this small client SDK only; brand assets, Printworks server and printing service are not licensed under it. This is not an official integration of any coding platform.
+
+## Verification
+
+The public repository was cloned into a clean checkout; `npm test` passed. Its npm GitHub installation was tested in a fresh project, and the publicly listed agent skill was discovered and installed with the Skills CLI. The independent HTTPS example was browser-tested for all four products, including correctly imported synthetic images in both magazine editions. The framed preview reached its live delivery quote and checkout consent gate without payment or submitting a print order. These are Chromium tests, not a guarantee of every deployment, browser, payment or fulfillment outcome. Use the manual editor fallback where pop-ups or opener policy prevent import. The example is for development testing only; it contains no customer files or actual orders.
