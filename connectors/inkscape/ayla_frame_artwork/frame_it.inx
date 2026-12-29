@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>Frame Your Artwork — Āyla Printworks</name>
+  <id>com.aylaprintworks.frame-artwork</id>
+  <label>Export a high-resolution PNG of your page, then preview a real framed print. Your SVG stays private.</label>
+  <param name="page" type="int" min="1" max="999" gui-text="Page number (1 for single-page documents)">1</param>
+  <param name="longedge" type="optiongroup" appearance="combo" gui-text="Maximum print dimension at 300 PPI">
+    <option value="3600">12 in / 30 cm</option><option value="4800">16 in / 40 cm</option><option value="6000">20 in / 50 cm</option><option value="7200">24 in / 60 cm</option>
+  </param>
+  <label>Transparent areas render white. Choose your frame, size and crop in the browser. Preview is free; printing and delivery are optional paid services.</label>
+  <effect needs-live-preview="false" needs-document="true">
+    <object-type>all</object-type><effects-menu><submenu name="Export"/></effects-menu>
+  </effect>
+  <script><command location="inx" interpreter="python">frame_it.py</command></script>
+</inkscape-extension>
