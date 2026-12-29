@@ -46,3 +46,10 @@ The MIT license covers this small client SDK only; brand assets, Printworks serv
 ## Verification
 
 The public repository was cloned into a clean checkout; `npm test` passed. Its npm GitHub installation was tested in a fresh project, and the publicly listed agent skill was discovered and installed with the Skills CLI. The independent HTTPS example was browser-tested for all four products, including correctly imported synthetic images in both magazine editions. The framed preview reached its live delivery quote and checkout consent gate without payment or submitting a print order. These are Chromium tests, not a guarantee of every deployment, browser, payment or fulfillment outcome. Use the manual editor fallback where pop-ups or opener policy prevent import. The example is for development testing only; it contains no customer files or actual orders.
+
+
+## Discover the service in agent tools
+
+The existing public read-only MCP service is registered in the [official MCP Registry](https://registry.modelcontextprotocol.io/?q=com.aylaprintworks%2Fprint-and-frame) as `com.aylaprintworks/print-and-frame`. A compatible MCP client may discover it, request available frame options and a preview link. Directory presence does not imply installation, endorsement, or automatic orders.
+
+For customers who explicitly request a historic artwork, the [Open Access museum art finder](https://studio.aylaprintworks.com/museum) verifies a current Metropolitan Museum of Art public-domain record and lets them choose to send its original JPEG into the same frame editor. Use a Met object ID or an exact museum collection URL; a deep link such as [The Great Wave](https://studio.aylaprintworks.com/museum?object=45434) can open the verified record. No order is placed automatically and Printworks is not affiliated with the museum. Print quality, sizing, delivery and cost are confirmed in the existing editor and checkout.
