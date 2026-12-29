@@ -1,0 +1,20 @@
+[general]
+name=Frame This Map
+description=Print and frame your finished QGIS map, delivered to your door. Preview a selected layout page before ordering.
+about=Your map. Printed, framed, delivered. Choose a finished QGIS print layout and preview the complete page in the Ayla Printworks frame editor. No GIS project, layer files, credentials or location metadata are submitted by the plugin; the selected rendered image is transferred only after you explicitly continue. The external preview is free; optional physical printing and delivery are paid separately at secure checkout. Internet access is required only for the optional external service. The plugin has no additional dependencies.
+version=0.1.2
+qgisMinimumVersion=3.40
+qgisMaximumVersion=3.99
+author=Ayla Printworks
+email=hello@aylaprintworks.com
+homepage=https://github.com/dialecticofdistraction/ayla-printworks-sdk/tree/main/connectors/qgis/frame_this_map
+repository=https://github.com/dialecticofdistraction/ayla-printworks-sdk/tree/main/connectors/qgis/frame_this_map
+tracker=https://github.com/dialecticofdistraction/ayla-printworks-sdk/issues
+category=Web
+tags=maps,print,cartography,layout,framing
+icon=icon.svg
+experimental=True
+deprecated=False
+hasProcessingProvider=False
+license=GPL-2.0-or-later
+changelog=0.1.2: Live browser handoff verified; source and issue-tracker links updated. 0.1.1: Redesigned native and browser previews, shorter copy and optional export settings. 0.1.0: Selected layout/page export, private preview, optional framed-print handoff.
