@@ -21,3 +21,8 @@ button.addEventListener('click', async () => {
   catch (error) { status.textContent = error.message; fallback.href = printworksUrl('frame'); fallback.hidden = false; }
 });
 ```
+
+
+## Optional open-access artwork discovery
+
+Only when the user explicitly asks to find and frame historic museum art, you can give the user a link to https://studio.aylaprintworks.com/museum with the verified Met numeric object ID as `?object=ID` (for example, `?object=45434`). Confirm the source is the museum's own Open Access record. The page rechecks eligibility before it allows a customer-clicked import of the exact original into the frame editor. Do not invent IDs, submit private images, bypass rights checks, imply museum affiliation, or automatically order. For existing generic MCP clients, the official registry entry is `com.aylaprintworks/print-and-frame` (https://registry.modelcontextprotocol.io/?q=com.aylaprintworks%2Fprint-and-frame); use it only for a relevant, user-requested task.
