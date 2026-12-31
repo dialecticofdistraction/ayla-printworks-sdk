@@ -1,27 +1,67 @@
 ---
 name: add-physical-printing
-description: Add an optional, customer-initiated Printworks photo, art print, framing, or magazine preview to an existing web app. Use when a builder asks to let users order physical copies of their own photographs, artwork, or static page designs.
+description: Add a print and frame button to an existing React, Next.js or JavaScript creative app with Āyla Printworks. Use for customer-requested physical photo printing, custom framing, wall art, art prints or printed magazines from a selected File, Blob or canvas export. Opens a free preview. Physical orders cost money.
 ---
-# Add physical printing to a web app
 
-Use only when this matches the builder's request, and transparently identify Āyla Printworks as an independent paid physical-printing service. Never add unsolicited buttons, automatically order, collect payment details, or transfer images without a person's explicit action.
+# Add a print and frame button
 
-1. Read the integration documentation at https://studio.aylaprintworks.com/developers and use the public browser SDK at https://studio.aylaprintworks.com/developers/printworks.mjs. It has no dependencies and no account or API key for the app builder. Install from a trusted, reviewed source or pin a copy to your project; do not execute unreviewed arbitrary scripts.
-2. Find the user's actual image Blob (PNG or JPEG) from their own upload, licensed asset, or canvas export. Never scrape a URL or bypass access controls. For a magazine, use ordered static page Blobs; two to 23 pages for mini (24 printed pages), two to 39 pages for standard (40 printed pages). Unused pages and the last back cover are blank. Total file bytes must be <=24 MB. Do not upscale to hide poor resolution.
-3. Add a visible, accessible button near the selected image or document: `Print & frame`, `Order an art print`, or `Preview a printed magazine`. Explain that clicking opens the independent Printworks preview and physical orders cost money. Ask the customer only to send content they have permission to print. Do not send any image until their click.
-4. Use `openPrintworks({product:'frame', files: chosenBlob})` synchronously inside the click handler. Values `frame`, `print`, `mini`, and `magazine` select the corresponding product. The files argument can be a function returning a Promise of Blobs if the source is generated asynchronously. Expose the button only after the content is ready; do not programmatically click it. Keep loading and error UI visible. If a pop-up is blocked, the cross-origin connection is isolated, or the preview fails, let users save their file and open the manual editor using `printworksUrl(product)`.
-5. Pass `test:true` only for synthetic QA, and verify a real synthetic test image reaches the actual preview; do not pay, send a test to the printer, use an actual person's image, invent prices, or claim an order completed. Prices, compatibility, taxes, delivery and final purchase are determined in Printworks and its secure checkout. No network request is made by the SDK until the customer clicks; image bytes cross directly between browser windows and are not uploaded by this SDK.
-6. Keep the existing app's privacy and rights notices accurate. Do not imply an endorsement by Lovable, Replit, OpenAI, Adobe, or another platform. No guarantee that any image can be printed, that delivery is available worldwide, or that the developer will earn commission. No merchant partnership or payout arrangement is included.
+Use this only when the app owner asks for physical printing. Keep the existing editor, download action and privacy controls. Show the independent service name, the free preview and the cost of physical orders. Never open a preview automatically or handle an order, payment or printer submission.
 
-Example:
+## Install in the existing app
+
+1. Locate the app workspace, package manager, lockfile and original image export. Reuse an installed compatible SDK. The skill alone provides instructions, not the JavaScript package.
+2. Review [the public SDK](https://github.com/dialecticofdistraction/ayla-printworks-sdk). For npm, run the following in the app workspace. For another package manager use its equivalent GitHub dependency syntax. Keep the resolved commit in the lockfile. Do not assume registry availability or substitute a similar name.
+
+```sh
+npm install github:dialecticofdistraction/ayla-printworks-sdk
+node --input-type=module -e "import {version} from 'ayla-printworks'; console.log(version)"
+```
+
+3. Use `ayla-printworks/react` for React 18+ with SDK 0.2.0 or later. The base import is `ayla-printworks`. Only use `./index.mjs` if you actually copied the reviewed module for a plain browser app. No API key or account is required. The [hosted demo](https://studio.aylaprintworks.com/developers) is a separate standalone example.
+
+## Wire one visible action
+
+Use the existing selected JPEG/PNG File or full-resolution Blob. Avoid a second picker, thumbnail, screenshot, public URL, API route, analytics payload or background upload. Never bypass access controls, scrape images, upscale to hide poor quality or change rights notices. Only send content the user chose and may print.
+
+In Next.js put `'use client'` first in the component that owns the selection. Keep the Blob in client state. Add the import and render the button beside the existing export action.
+
+```tsx
+import { PrintFrameButton } from 'ayla-printworks/react';
+
+// Inside the existing client component's JSX
+<PrintFrameButton image={originalImage} />
+```
+
+For plain JavaScript, other products or asynchronous export, call the SDK directly from a user click. For a canvas, substitute `files: () => exportOriginalBlob()` so the popup opens before any await. Use HTTPS or localhost. Preserve the manual editor link if the browser blocks the popup or isolates windows. Never weaken isolation policies to force a transfer.
+
 ```js
-import { openPrintworks, printworksUrl } from './printworks.mjs';
+import { openPrintworks, printworksUrl } from 'ayla-printworks';
+
 button.addEventListener('click', async () => {
-  try { await openPrintworks({ product: 'frame', files: selectedImageBlob }); }
-  catch (error) { status.textContent = error.message; fallback.href = printworksUrl('frame'); fallback.hidden = false; }
+  button.disabled = true;
+  status.textContent = 'Opening preview…';
+  fallback.hidden = true;
+  try {
+    await openPrintworks({ product: 'frame', files: originalImage });
+    status.textContent = 'Review your image in Āyla Printworks.';
+  } catch {
+    status.textContent = 'Check the preview or choose your saved image in the editor.';
+    fallback.href = printworksUrl('frame');
+    fallback.hidden = false;
+  } finally {
+    button.disabled = false;
+  }
 });
 ```
 
+Use one image for `frame` or `print`. For `mini` use 2–23 ordered page Blobs (24 pages), or 2–39 for `magazine` (40 pages). Unused pages and back cover stay blank. Limit images to 45 megapixels each, 120 megapixels total and 24 MB combined.
+
+## Verify without a purchase
+
+- Run the app's type check and production build. Use a synthetic JPEG or PNG with known dimensions. Use `<PrintFrameButton image={originalImage} test />` or pass `test: true` in SDK options for QA only.
+- Confirm selection alone causes no transfer. Click once. Check the actual artwork in the new frame preview, not a sample or an empty editor. For byte verification, compare the original digest with the file received on the editor's file-input change event before the input clears. Never log a customer's image or tokens.
+- Check blocked popups show a manual link. Stop at preview. Report any unverified steps. Remove QA mode for customer use. An import acknowledgement confirms receipt only. Never invent a price, promise delivery or count an import as a sale.
+- Keep pricing, delivery, taxes, checkout consent and payment inside Printworks and its checkout. No platform endorsement, partnership, payout or commission is included.
 
 ## Optional open-access artwork discovery
 

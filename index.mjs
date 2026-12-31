@@ -2,7 +2,7 @@
 export const PRINTWORKS_ORIGIN='https://studio.aylaprintworks.com';
 const MAX=24*1024*1024;
 const routes={frame:'/frames',print:'/prints',mini:'/mini',magazine:'/studio'};
-export const version='0.1.0';
+export const version='0.2.0';
 export function printworksUrl(product='frame'){
  if(!Object.hasOwn(routes,product))throw new TypeError('Unknown Printworks product');
  const u=new URL(routes[product],PRINTWORKS_ORIGIN);u.searchParams.set('cp_src','ayla');u.searchParams.set('cp_ch','ai_builder');u.searchParams.set('utm_source','printworks_sdk');return u.href;

@@ -1,30 +1,91 @@
-# Āyla Printworks — Physical printing for web apps
+# Āyla Printworks · Print and frame photos from your app
 
-**Let users turn the things they make into something worth keeping.** Add an optional print-and-frame, art print, or magazine preview to your app without running a print shop. The free client component has no API key, no account setup, no dependencies, and no checkout in your app. Physical products, delivery and taxes are paid by the customer in the independent Printworks checkout. No developer revenue share or other commercial arrangement is included.
+Add a **Print & frame** button beside an image your customer has already chosen. One click opens a free preview in Āyla Printworks. The customer reviews the crop, price and delivery there and decides whether to continue. Physical products, delivery and applicable taxes cost money. The app needs no API key, account or payment integration.
 
-[Try the demo and read the docs](https://studio.aylaprintworks.com/developers) · [AI agent instructions](https://studio.aylaprintworks.com/developers/skill.md) · [Privacy](https://studio.aylaprintworks.com/privacy) · [Independent HTTPS QA example](https://dialecticofdistraction.github.io/ayla-printworks-sdk/examples/)
+[Agent instructions](skills/add-physical-printing/SKILL.md) · [Live browser demo](https://studio.aylaprintworks.com/developers) · [Privacy](https://studio.aylaprintworks.com/privacy) · [Standalone HTTPS example](https://dialecticofdistraction.github.io/ayla-printworks-sdk/examples/)
 
-## Quick start
+## Install the SDK from GitHub
 
-**For AI coding agents:** ask: “Add an optional print and frame button to the user-selected photo. Use the Āyla Printworks browser SDK at https://studio.aylaprintworks.com/developers, preserve the user’s privacy, and test only with synthetic artwork.” This package is intended for Lovable, Replit, Bolt, Codex, Claude Code, Cursor and ordinary JavaScript projects; these are compatibility targets, not official partnerships or individually certified integrations.
+Run this in your web app. The package is distributed on GitHub. A bare `npm install ayla-printworks` is **not** the install command.
 
+```sh
+npm install github:dialecticofdistraction/ayla-printworks-sdk
+```
 
-Install from this public GitHub repository with `npm install github:dialecticofdistraction/ayla-printworks-sdk`, install the optional agent skill with `npx skills add dialecticofdistraction/ayla-printworks-sdk --skill add-physical-printing`, or copy `index.mjs` into your web project. The SDK is not yet listed on npm itself. Show a button explicitly labeled “Print & frame with Āyla Printworks” next to the user's chosen artwork (do not add or trigger it automatically). Previewing is free; purchasing physical prints costs money.
+Review and commit the lockfile so fresh installs use the same revision. To pin the source explicitly, append `#` and the reviewed full Git commit SHA to the GitHub specifier. Use the package name `ayla-printworks` in code. The plain browser module has no dependencies. The optional React entry uses the app's React 18+.
+
+## One button in React or Next.js
+
+Inside the client component that owns the original PNG or JPEG, render this beside the app's existing export control. Keep the file in the browser.
+
+```tsx
+'use client';
+
+import { PrintFrameButton } from 'ayla-printworks/react';
+
+export function ArtworkActions({ original }: { original: Blob | null }) {
+  return <PrintFrameButton image={original} />;
+}
+```
+
+Pass the selected `File` or full-resolution export `Blob`, never a thumbnail or URL. Keep the picker and the button on the same side of the Next.js client boundary. An optional `className` styles the button. It stays disabled until the file is ready and while importing. If a popup or opener policy prevents import, the manual link lets the customer choose their saved file.
+
+<details>
+<summary>Try it on a fresh Next.js App Router page with synthetic artwork</summary>
+
+After installing, put this in `app/page.tsx` (or `src/app/page.tsx`) in a disposable TypeScript app. Start the app on localhost. Choose a synthetic image and click once. Confirm the actual image appears in the frame and stop before checkout. Remove the `test` prop for real customer use.
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { PrintFrameButton } from 'ayla-printworks/react';
+
+export default function Page() {
+  const [image, setImage] = useState<File | null>(null);
+  return (
+    <main>
+      <label>Choose artwork
+        <input type="file" accept="image/png,image/jpeg"
+          onChange={e => setImage(e.currentTarget.files?.[0] ?? null)} />
+      </label>
+      <PrintFrameButton image={image} test />
+    </main>
+  );
+}
+```
+
+</details>
+
+## Install the optional agent skill
+
+The skill guides a coding agent. It does not install the runtime SDK. Review the [skill](skills/add-physical-printing/SKILL.md), then run these commands in the project and choose your agent.
+
+```sh
+npx skills add dialecticofdistraction/ayla-printworks-sdk --list
+npx skills add dialecticofdistraction/ayla-printworks-sdk --skill add-physical-printing
+```
+
+Try asking your agent to “Use add-physical-printing to put a Print & frame button beside my existing export. Pass the original image on click. Verify a synthetic preview and stop before checkout.”
+
+## Plain JavaScript or asynchronous export
 
 ```js
-import { openPrintworks, printworksUrl } from './index.mjs';
-const product = 'frame';
+import { openPrintworks, printworksUrl } from 'ayla-printworks';
+
 button.addEventListener('click', async () => {
-  try { await openPrintworks({ product, files: selectedImageBlob }); }
-  catch (error) {
-    status.textContent = error.message;
-    fallback.href = printworksUrl(product);
+  try {
+    await openPrintworks({ product: 'frame', files: selectedImageBlob });
+    status.textContent = 'Review your image in Āyla Printworks.';
+  } catch {
+    status.textContent = 'Check the preview or choose your saved image in the editor.';
+    fallback.href = printworksUrl('frame');
     fallback.hidden = false;
   }
 });
 ```
 
-Use a real PNG or JPEG Blob, or an array of page Blobs, from your customer's upload or from permitted artwork. A callback returning a Promise of Blobs supports a canvas export; the new preview opens immediately on the click. The SDK performs no remote URL fetching or scraping; do not send content the person lacks permission to print.
+Use a visible button and explain the free preview and paid physical order. Call the SDK directly in the click handler. For a canvas, pass `files: () => exportOriginalBlob()` so the tab opens before the asynchronous export begins. For a no-bundler app, copy the reviewed `index.mjs` file and change the import to `'./index.mjs'` in a module script. Never scrape a URL or transfer content without permission.
 
 | Product | Input | Output |
 |---|---|---|
@@ -45,8 +106,7 @@ The MIT license covers this small client SDK only; brand assets, Printworks serv
 
 ## Verification
 
-The public repository was cloned into a clean checkout; `npm test` passed. Its npm GitHub installation was tested in a fresh project, and the publicly listed agent skill was discovered and installed with the Skills CLI. The independent HTTPS example was browser-tested for all four products, including correctly imported synthetic images in both magazine editions. The framed preview reached its live delivery quote and checkout consent gate without payment or submitting a print order. These are Chromium tests, not a guarantee of every deployment, browser, payment or fulfillment outcome. Use the manual editor fallback where pop-ups or opener policy prevent import. The example is for development testing only; it contains no customer files or actual orders.
-
+Run `npm test` from a repository checkout. The tests exercise the messaging contract with simulated windows. The React example was separately tested in Chromium with a Next.js production build, a synthetic 2400 × 3000 PNG and the live frame preview. The received bytes matched the original. No purchase or fulfillment was tested.
 
 ## Discover the service in agent tools
 

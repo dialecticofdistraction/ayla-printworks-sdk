@@ -1,13 +1,18 @@
 {
   "name": "ayla-printworks",
-  "version": "0.1.0",
-  "description": "Add a free, optional physical print and frame preview to a web app; customer-paid fulfillment via Āyla Printworks.",
+  "version": "0.2.0",
+  "description": "Physical photo printing and custom framing for creative apps. Open a free print preview from JavaScript, React or Next.js. Customers pay for orders separately.",
   "type": "module",
   "exports": {
     ".": {
       "types": "./index.d.ts",
       "import": "./index.mjs",
       "default": "./index.mjs"
+    },
+    "./react": {
+      "types": "./react.d.ts",
+      "import": "./react.mjs",
+      "default": "./react.mjs"
     }
   },
   "types": "index.d.ts",
@@ -16,7 +21,9 @@
     "index.d.ts",
     "README.md",
     "LICENSE",
-    "skills/add-physical-printing/SKILL.md"
+    "skills/add-physical-printing/SKILL.md",
+    "react.mjs",
+    "react.d.ts"
   ],
   "keywords": [
     "print",
@@ -26,17 +33,30 @@
     "wall-art",
     "ai-apps",
     "print-on-demand",
-    "browser-sdk"
+    "browser-sdk",
+    "react",
+    "nextjs",
+    "framing",
+    "agent-skills",
+    "web-to-print"
   ],
   "license": "MIT",
   "homepage": "https://studio.aylaprintworks.com/developers",
   "sideEffects": false,
   "author": "Ayla Printworks",
   "scripts": {
-    "test": "node tests/sdk.mjs"
+    "test": "node tests/sdk.mjs && node tests/preview.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dialecticofdistraction/ayla-printworks-sdk.git"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }
