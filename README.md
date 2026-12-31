@@ -120,4 +120,13 @@ The existing public read-only MCP service is registered in the [official MCP Reg
 
 Try a non-purchasing request: “What framed sizes would work for a 2400 × 3000 pixel photo with a black frame, delivered to California under $100?” The tools return options and a route to a free review. The customer chooses whether to open it, selects their local image if the host does not provide attachments, and pays separately only after confirming checkout. Host compatibility varies; a remote MCP client does not automatically receive chat attachments or render ChatGPT-specific widgets. No formal integration agreement or special commercial terms are implied.
 
-For customers who explicitly request a historic artwork, the [Open Access museum art finder](https://studio.aylaprintworks.com/museum) verifies a current Metropolitan Museum of Art public-domain record and lets them choose to send its original JPEG into the same frame editor. Use a Met object ID or an exact museum collection URL; a deep link such as [The Great Wave](https://studio.aylaprintworks.com/museum?object=45434) can open the verified record. No order is placed automatically and Printworks is not affiliated with the museum. Print quality, sizing, delivery and cost are confirmed in the existing editor and checkout.
+### Find, print and frame museum art
+
+[Open Art, the Āyla Printworks art librarian](https://studio.aylaprintworks.com/museum), is an independent service for customers looking for real framed fine-art prints. Search by subject, artist, title, mood, palette or desired proportions (for example, "large botanical art" or "moody coastal landscape"). The browser curates results from The Met and Art Institute of Chicago, checks the actual museum JPEG dimensions when available and suggests suitable frame sizes. Color relevance is a preference, not a guarantee.
+
+Share an exact verified museum record with a customer:
+
+- The Met: [The Great Wave](https://studio.aylaprintworks.com/museum?object=45434) (numeric museum object ID).
+- Art Institute of Chicago: [The Bedroom](https://studio.aylaprintworks.com/museum?object=aic%3A28560) (prefix the verified Chicago ID with `aic:`).
+
+A specific framing choice can be shared with `size=8x12&orientation=landscape&finish=black`. Use only verified artwork IDs and catalog sizes. The artist, source, rights and actual available image are checked again before the user's click imports it. The editor confirms crop, print resolution, price and delivery costs; no automatic order, image upload to the printer or payment. Never imply museum affiliation or that every artwork is suitable for a large print.
