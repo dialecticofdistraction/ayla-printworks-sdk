@@ -122,11 +122,12 @@ Try a non-purchasing request: “What framed sizes would work for a 2400 × 3000
 
 ### Find, print and frame museum art
 
-[Open Art, the Āyla Printworks art librarian](https://studio.aylaprintworks.com/museum), is an independent service for customers looking for real framed fine-art prints. Search by subject, artist, title, mood, palette or desired proportions (for example, "large botanical art" or "moody coastal landscape"). The browser curates results from The Met and Art Institute of Chicago, checks the actual museum JPEG dimensions when available and suggests suitable frame sizes. Color relevance is a preference, not a guarantee.
+[Open Art, the Āyla Printworks art librarian](https://studio.aylaprintworks.com/museum), is an independent service for customers looking for real framed fine-art prints. Search by subject, artist, title, mood, palette or desired proportions (for example, "large botanical art" or "moody coastal landscape"). The browser curates results from The Met, Art Institute of Chicago and Minneapolis Institute of Art, checks the actual museum JPEG dimensions when available and suggests suitable frame sizes. Color relevance is a preference, not a guarantee.
 
 Share an exact verified museum record with a customer:
 
 - The Met: [The Great Wave](https://studio.aylaprintworks.com/museum?object=45434) (numeric museum object ID).
 - Art Institute of Chicago: [The Bedroom](https://studio.aylaprintworks.com/museum?object=aic%3A28560) (prefix the verified Chicago ID with `aic:`).
+- Minneapolis Institute of Art: [Thomas Cole's Landscape](https://studio.aylaprintworks.com/museum?object=mia%3A61&size=24x30&orientation=landscape&finish=black) (prefix the verified Minneapolis ID with `mia:`; only works explicitly marked Public Domain with full image access). The live 30 × 24-inch preview measured 206 PPI in the selected crop; price and delivery may change.
 
 A specific framing choice can be shared with `size=8x12&orientation=landscape&finish=black`. Use only verified artwork IDs and catalog sizes. The artist, source, rights and actual available image are checked again before the user's click imports it. The editor confirms crop, print resolution, price and delivery costs; no automatic order, image upload to the printer or payment. Never imply museum affiliation or that every artwork is suitable for a large print.
