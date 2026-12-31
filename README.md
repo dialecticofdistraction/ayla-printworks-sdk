@@ -2,17 +2,17 @@
 
 Add a **Print & frame** button beside an image your customer has already chosen. One click opens a free preview in Āyla Printworks. The customer reviews the crop, price and delivery there and decides whether to continue. Physical products, delivery and applicable taxes cost money. The app needs no API key, account or payment integration.
 
-[Agent instructions](skills/add-physical-printing/SKILL.md) · [Live browser demo](https://studio.aylaprintworks.com/developers) · [Privacy](https://studio.aylaprintworks.com/privacy) · [Standalone HTTPS example](https://dialecticofdistraction.github.io/ayla-printworks-sdk/examples/)
+[Agent instructions](https://github.com/dialecticofdistraction/ayla-printworks-sdk/blob/main/skills/add-physical-printing/SKILL.md) · [Live browser demo](https://studio.aylaprintworks.com/developers) · [Privacy](https://studio.aylaprintworks.com/privacy) · [Standalone HTTPS example](https://dialecticofdistraction.github.io/ayla-printworks-sdk/examples/)
 
-## Install the SDK from GitHub
+## Install the SDK
 
-Run this in your web app. The package is distributed on GitHub. A bare `npm install ayla-printworks` is **not** the install command.
+Run this in your web app.
 
 ```sh
-npm install github:dialecticofdistraction/ayla-printworks-sdk
+npm install ayla-printworks@0.2.0
 ```
 
-Review and commit the lockfile so fresh installs use the same revision. To pin the source explicitly, append `#` and the reviewed full Git commit SHA to the GitHub specifier. Use the package name `ayla-printworks` in code. The plain browser module has no dependencies. The optional React entry uses the app's React 18+.
+Review and commit the lockfile so fresh installs use the same revision. For a GitHub install of the same SDK code, use `npm install github:dialecticofdistraction/ayla-printworks-sdk#b4b201a42e5eb96317b8046d4c0ae043324aa13f`. Use the package name `ayla-printworks` in code. The plain browser module has no dependencies. The optional React entry uses the app's React 18+.
 
 ## One button in React or Next.js
 
@@ -59,7 +59,7 @@ export default function Page() {
 
 ## Install the optional agent skill
 
-The skill guides a coding agent. It does not install the runtime SDK. Review the [skill](skills/add-physical-printing/SKILL.md), then run these commands in the project and choose your agent.
+The skill guides a coding agent. It does not install the runtime SDK. Review the [skill](https://github.com/dialecticofdistraction/ayla-printworks-sdk/blob/main/skills/add-physical-printing/SKILL.md), then run these commands in the project and choose your agent.
 
 ```sh
 npx skills add dialecticofdistraction/ayla-printworks-sdk --list

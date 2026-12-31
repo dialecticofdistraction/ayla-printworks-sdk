@@ -10,10 +10,10 @@ Use this only when the app owner asks for physical printing. Keep the existing e
 ## Install in the existing app
 
 1. Locate the app workspace, package manager, lockfile and original image export. Reuse an installed compatible SDK. The skill alone provides instructions, not the JavaScript package.
-2. Review [the public SDK](https://github.com/dialecticofdistraction/ayla-printworks-sdk). For npm, run the following in the app workspace. For another package manager use its equivalent GitHub dependency syntax. Keep the resolved commit in the lockfile. Do not assume registry availability or substitute a similar name.
+2. Review [the public SDK](https://github.com/dialecticofdistraction/ayla-printworks-sdk). For npm, run the following in the app workspace. For another package manager use its equivalent install command. Keep the resolved version in the lockfile. If registry access is unavailable, use the pinned GitHub source listed in the README. Never substitute a similarly named package.
 
 ```sh
-npm install github:dialecticofdistraction/ayla-printworks-sdk
+npm install ayla-printworks@0.2.0
 node --input-type=module -e "import {version} from 'ayla-printworks'; console.log(version)"
 ```
 
