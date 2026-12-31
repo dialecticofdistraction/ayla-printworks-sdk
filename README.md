@@ -131,3 +131,16 @@ Share an exact verified museum record with a customer:
 - Minneapolis Institute of Art: [Thomas Cole's Landscape](https://studio.aylaprintworks.com/museum?object=mia%3A61&size=24x30&orientation=landscape&finish=black) (prefix the verified Minneapolis ID with `mia:`; only works explicitly marked Public Domain with full image access). The live 30 × 24-inch preview measured 206 PPI in the selected crop; price and delivery may change.
 
 A specific framing choice can be shared with `size=8x12&orientation=landscape&finish=black`. Use only verified artwork IDs and catalog sizes. The artist, source, rights and actual available image are checked again before the user's click imports it. The editor confirms crop, print resolution, price and delivery costs; no automatic order, image upload to the printer or payment. Never imply museum affiliation or that every artwork is suitable for a large print.
+
+
+### Read-only art search for assistants
+
+The existing [Open Art search API](https://studio.aylaprintworks.com/museum/openapi.json) accepts public art keywords or a supported museum artwork URL. It searches a source-checked catalog of 51 public-domain works verified December 31, 2026 (not the full live museum databases).
+
+```sh
+curl -X POST 'https://studio.aylaprintworks.com/museum/search' \
+  -H 'Content-Type: application/json' \
+  -d '{"query":"large botanical art","limit":4}'
+```
+
+Each result includes the original museum record, rights label, measured JPEG dimensions, suggested frame size when appropriate, and an exact `preview_url`. If no suitable artwork is returned, use `live_search_url` to open the broader live librarian (Met, Chicago and Minneapolis). The browser rechecks the current source record before a customer-clicked preview. No API key, new MCP tool, checkout action or order. Keep personal details, addresses and client names out of requests. Use `test:true` for synthetic QA only. Do not claim these estimates establish final print quality, price or delivery.
